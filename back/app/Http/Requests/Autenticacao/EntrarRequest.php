@@ -14,7 +14,7 @@ class EntrarRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email', 'max:150', 'regex:/^[A-Za-z0-9._%+-]+@multitel\.co\.ao$/i'],
+            'email' => ['required', 'string', 'email', 'max:150'],
             'password' => ['required', 'string'],
         ];
     }

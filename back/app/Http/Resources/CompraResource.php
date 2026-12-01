@@ -13,6 +13,7 @@ class CompraResource extends JsonResource
             'id' => $this->id,
             'utilizador_id' => $this->utilizador_id,
             'relogio_id' => $this->relogio_id,
+            'quantidade' => $this->quantidade,
             'valor_total' => $this->valor_total,
             'estado' => $this->estado,
             'motivo_rejeicao' => $this->motivo_rejeicao,

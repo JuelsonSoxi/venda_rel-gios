@@ -15,6 +15,7 @@ class Compra extends Model
     protected $fillable = [
         'utilizador_id',
         'relogio_id',
+        'quantidade',
         'valor_total',
         'estado',
         'motivo_rejeicao',

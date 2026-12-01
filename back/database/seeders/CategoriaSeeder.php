@@ -9,7 +9,7 @@ class CategoriaSeeder extends Seeder
 {
     public function run(): void
     {
-        foreach (['Cronógrafo', 'Clássico', 'Elegante'] as $name) {
+        foreach (['Cronógrafo', 'Clássico', 'Elegante', 'Desportivo', 'Minimalista', 'Smartwatch'] as $name) {
             Categoria::firstOrCreate(['nome' => $name]);
         }
     }

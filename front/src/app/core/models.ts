@@ -12,7 +12,7 @@ export interface Relogio {
   modelo: string;
   descricao: string | null;
   preco: number;
-  tipo_movimento: 'automatico' | 'quartzo' | 'manual' | 'smart';
+  tipo_movimento: 'automatico' | 'quartzo' | 'mecanico' | 'manual' | 'smart';
   material_caixa: string | null;
   material_bracelete: string | null;
   diametro_mm: number | null;
@@ -32,6 +32,7 @@ export interface Compra {
   id: number;
   utilizador_id: number;
   relogio_id: number;
+  quantidade: number;
   valor_total: number;
   estado: 'pendente' | 'validada' | 'levantada' | 'rejeitada' | 'cancelada';
   motivo_rejeicao: string | null;

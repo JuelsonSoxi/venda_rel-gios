@@ -21,6 +21,8 @@ class UsuarioSeeder extends Seeder
             ['Administrador Secundário', 'juelson@multitel.co.ao', 'administrador'],
             ['Cliente Demonstração 1', 'cliente1@multitel.co.ao', 'cliente'],
             ['Cliente Demonstração 2', 'cliente2@multitel.co.ao', 'cliente'],
+            ['Cliente Demonstração 3', 'cliente3@multitel.co.ao', 'cliente'],
+            ['Cliente Demonstração 4', 'cliente4@multitel.co.ao', 'cliente'],
         ];
 
         foreach ($utilizadores as [$nome, $email, $perfil]) {

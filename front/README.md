@@ -27,12 +27,16 @@ porta.
 - Catálogo público com pesquisa, filtros por marca, categoria, movimento e
   intervalo de preço, paginação e detalhe técnico do relógio.
 - Registo e autenticação por token Bearer. Os novos registos são clientes e
-  aceitam apenas endereços `@multitel.co.ao` e palavras-passe com os requisitos
-  da API.
-- Área do cliente para reservar relógios, acompanhar/cancelar pedidos, consultar
-  faturas e atualizar o perfil.
+  aceitam endereços de email válidos e palavras-passe com os requisitos da API;
+  o campo de palavra-passe pode ser mostrado/ocultado tanto no registo como na
+  entrada.
+- Catálogo inicial e página de coleção completa, com carrinho de vários modelos,
+  quantidade por relógio e reserva conjunta após autenticação.
+- Área do cliente para acompanhar/cancelar pedidos, consultar faturas e atualizar
+  o perfil.
 - Painel administrativo para gerir relógios, stock, marcas, categorias,
   utilizadores, validação/rejeição de compras, levantamento e emissão de faturas.
+- Alternância entre tema escuro e claro, guardada no navegador.
 
 ## Organização do código
 

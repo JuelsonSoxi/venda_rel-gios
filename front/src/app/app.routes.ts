@@ -7,6 +7,7 @@ import { StorefrontComponent } from './features/storefront/storefront.component'
 
 export const routes: Routes = [
   { path: '', component: StorefrontComponent, title: 'Tempus Luanda — Relógios com carácter' },
+  { path: 'colecao', component: StorefrontComponent, title: 'Coleção completa — Tempus Luanda' },
   { path: 'entrar', component: AuthPageComponent, title: 'Entrar — Tempus Luanda' },
   { path: 'registar', component: AuthPageComponent, title: 'Criar conta — Tempus Luanda' },
   { path: 'conta', component: ClientPageComponent, canActivate: [clienteGuard], title: 'A minha conta — Tempus Luanda' },

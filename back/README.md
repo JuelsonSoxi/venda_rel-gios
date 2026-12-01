@@ -49,6 +49,27 @@ Essa autorização é aplicada pelo middleware `perfil`; os Form Requests valida
 os dados recebidos. As contas de demonstração são criadas apenas nos ambientes
 `local` e `testing`.
 
+O catálogo de demonstração inclui marcas, categorias e 20 relógios. Nos
+ambientes `local` e `testing`, os seeders também criam contas de cliente, pedidos
+em vários estados e faturas; podem ser executados novamente sem duplicar esses
+registos. O registo e a entrada aceitam qualquer endereço de email válido.
+
+`POST /compras` continua a aceitar um relógio (`relogio_id` e `quantidade`
+opcional) ou uma seleção de até 20 peças:
+
+```json
+{
+  "itens": [
+    { "relogio_id": 1, "quantidade": 2 },
+    { "relogio_id": 4, "quantidade": 1 }
+  ]
+}
+```
+
+Uma reserva conjunta é validada numa única transação; se faltar stock para
+qualquer item, nenhuma reserva é criada. Cada relógio gera um pedido associado,
+com a quantidade e o valor total correspondentes.
+
 ## Organização
 
 Os Form Requests estão separados por funcionalidade em

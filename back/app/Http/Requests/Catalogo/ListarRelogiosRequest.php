@@ -19,6 +19,7 @@ class ListarRelogiosRequest extends FormRequest
             'marca_id' => ['sometimes', 'integer', 'exists:marcas,id'],
             'categoria_id' => ['sometimes', 'integer', 'exists:categorias,id'],
             'tipo_movimento' => ['sometimes', Rule::in(['automatico', 'quartzo', 'manual', 'smart'])],
+            'genero' => ['sometimes', Rule::in(['masculino', 'feminino', 'unissexo'])],
             'preco_min' => ['sometimes', 'numeric', 'min:0'],
             'preco_max' => [
                 'sometimes',

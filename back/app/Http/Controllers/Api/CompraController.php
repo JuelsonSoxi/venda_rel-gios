@@ -36,27 +36,51 @@ class CompraController extends Controller
 
     public function store(CriarCompraRequest $request): JsonResponse
     {
-        $compra = DB::transaction(function () use ($request): Compra {
-            $relogio = Relogio::query()->lockForUpdate()->findOrFail($request->integer('relogio_id'));
+        $validated = $request->validated();
+        $itens = $validated['itens'] ?? [[
+            'relogio_id' => $validated['relogio_id'],
+            'quantidade' => $validated['quantidade'] ?? 1,
+        ]];
 
-            if ($relogio->estado !== 'disponivel' || $relogio->quantidade_stock < 1) {
-                abort(409, 'O relógio não está disponível para compra.');
+        $compras = DB::transaction(function () use ($request, $itens) {
+            $ids = collect($itens)->pluck('relogio_id')->map(fn ($id) => (int) $id)->sort()->values();
+            $relogios = Relogio::query()
+                ->whereIn('id', $ids)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+            $criados = collect();
+
+            foreach ($itens as $item) {
+                $relogio = $relogios->get((int) $item['relogio_id']);
+                $quantidade = (int) ($item['quantidade'] ?? 1);
+
+                if (! $relogio || $relogio->estado !== 'disponivel' || $relogio->quantidade_stock < $quantidade) {
+                    abort(409, 'Uma ou mais peças não têm stock suficiente para a reserva.');
+                }
+
+                $relogio->decrement('quantidade_stock', $quantidade);
+                $criados->push(Compra::create([
+                    'utilizador_id' => $request->user()->id,
+                    'relogio_id' => $relogio->id,
+                    'quantidade' => $quantidade,
+                    'valor_total' => $relogio->preco * $quantidade,
+                    'estado' => 'pendente',
+                    'data_compra' => now(),
+                ]));
             }
 
-            $relogio->decrement('quantidade_stock');
-
-            return Compra::create([
-                'utilizador_id' => $request->user()->id,
-                'relogio_id' => $relogio->id,
-                'valor_total' => $relogio->preco,
-                'estado' => 'pendente',
-                'data_compra' => now(),
-            ]);
+            return $criados;
         });
 
-        return (new CompraResource($compra->load(['utilizador', 'relogio.marca', 'relogio.categoria'])))
-            ->response()
-            ->setStatusCode(201);
+        $compras->each(fn (Compra $compra) => $compra->load(['utilizador', 'relogio.marca', 'relogio.categoria']));
+
+        if (isset($validated['itens'])) {
+            return CompraResource::collection($compras)->response()->setStatusCode(201);
+        }
+
+        return (new CompraResource($compras->first()))->response()->setStatusCode(201);
     }
 
     public function show(Request $request, Compra $compra): CompraResource|JsonResponse
@@ -82,7 +106,7 @@ class CompraController extends Controller
             }
 
             $compra->update(['estado' => 'cancelada']);
-            Relogio::query()->whereKey($compra->relogio_id)->lockForUpdate()->increment('quantidade_stock');
+            Relogio::query()->whereKey($compra->relogio_id)->lockForUpdate()->increment('quantidade_stock', $compra->quantidade);
         });
 
         return response()->json(['mensagem' => 'Compra cancelada.']);
@@ -116,7 +140,7 @@ class CompraController extends Controller
                 'estado' => 'rejeitada',
                 'motivo_rejeicao' => $request->validated('motivo_rejeicao'),
             ]);
-            Relogio::query()->whereKey($compra->relogio_id)->lockForUpdate()->increment('quantidade_stock');
+            Relogio::query()->whereKey($compra->relogio_id)->lockForUpdate()->increment('quantidade_stock', $compra->quantidade);
 
             return new CompraResource($compra->refresh()->load(['utilizador', 'relogio.marca', 'relogio.categoria']));
         });

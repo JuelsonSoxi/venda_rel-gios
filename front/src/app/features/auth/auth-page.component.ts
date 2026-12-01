@@ -20,10 +20,15 @@ import { mensagemErro } from '../../core/api-error';
             <label>Nome completo<input name="nome" [(ngModel)]="nome" autocomplete="name" required maxlength="100" placeholder="O teu nome"></label>
             <label>Telefone <span class="optional">(opcional)</span><input name="telefone" [(ngModel)]="telefone" autocomplete="tel" placeholder="+244 9xx xxx xxx"></label>
           }
-          <label>Email profissional<input name="email" [(ngModel)]="email" type="email" autocomplete="email" required placeholder="nome@multitel.co.ao"></label>
-          @if (email && !emailValido()) { <small class="field-error">Utiliza um endereço terminado em @multitel.co.ao.</small> }
-          <label>Palavra-passe<input name="password" [(ngModel)]="password" type="password" [autocomplete]="registar ? 'new-password' : 'current-password'" required [minlength]="registar ? 8 : 1" placeholder="A tua palavra-passe"></label>
-          @if (registar) { <small class="password-hint">Mínimo de 8 caracteres, com maiúscula, minúscula, número e símbolo.</small> }
+          <label>Email<input name="email" [(ngModel)]="email" type="email" autocomplete="email" required placeholder="nome@exemplo.com"></label>
+          @if (email && !emailValido()) { <small class="field-error">Introduz um endereço de email válido.</small> }
+          <label>Palavra-passe
+            <span class="password-field">
+              <input name="password" [(ngModel)]="password" [type]="mostrarPassword() ? 'text' : 'password'" [autocomplete]="registar ? 'new-password' : 'current-password'" required [minlength]="registar ? 8 : 1" placeholder="A tua palavra-passe">
+              <button type="button" class="password-toggle" (click)="mostrarPassword.update(visivel => !visivel)" [attr.aria-label]="mostrarPassword() ? 'Ocultar palavra-passe' : 'Mostrar palavra-passe'">{{ mostrarPassword() ? 'Ocultar' : 'Mostrar' }}</button>
+            </span>
+          </label>
+          @if (registar) { <small class="password-hint">A palavra-passe deve ter pelo menos 8 caracteres.</small> }
           @if (erro()) { <div class="alert error" role="alert">{{ erro() }}</div> }
           <button class="btn gold full" [disabled]="aEnviar() || !formularioValido()">{{ aEnviar() ? 'A processar...' : (registar ? 'Criar conta' : 'Entrar') }}</button>
           <p class="auth-switch">{{ registar ? 'Já tens uma conta?' : 'Ainda não tens conta?' }} <a [routerLink]="registar ? '/entrar' : '/registar'">{{ registar ? 'Entrar' : 'Criar conta' }}</a></p>
@@ -39,17 +44,18 @@ export class AuthPageComponent {
   readonly registar = this.router.url.includes('registar');
   readonly aEnviar = signal(false);
   readonly erro = signal('');
+  readonly mostrarPassword = signal(false);
   nome = '';
   telefone = '';
   email = '';
   password = '';
 
   emailValido(): boolean {
-    return /^[A-Z0-9._%+-]+@multitel\.co\.ao$/i.test(this.email.trim());
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email.trim());
   }
 
   private passwordValida(): boolean {
-    return !this.registar || /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(this.password);
+    return !this.registar || this.password.length >= 8;
   }
 
   formularioValido(): boolean {

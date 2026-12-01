@@ -114,6 +114,7 @@ class RelogioController extends Controller
             ->when($filtros['marca_id'] ?? null, fn (Builder $query, int $marcaId) => $query->where('marca_id', $marcaId))
             ->when($filtros['categoria_id'] ?? null, fn (Builder $query, int $categoriaId) => $query->where('categoria_id', $categoriaId))
             ->when($filtros['tipo_movimento'] ?? null, fn (Builder $query, string $tipo) => $query->where('tipo_movimento', $tipo))
+            ->when($filtros['genero'] ?? null, fn (Builder $query, string $genero) => $query->where('genero', $genero))
             ->when($filtros['preco_min'] ?? null, fn (Builder $query, float $preco) => $query->where('preco', '>=', $preco))
             ->when($filtros['preco_max'] ?? null, fn (Builder $query, float $preco) => $query->where('preco', '<=', $preco))
             ->orderBy('modelo');

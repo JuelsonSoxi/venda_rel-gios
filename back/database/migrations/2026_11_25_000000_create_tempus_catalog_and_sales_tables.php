@@ -44,6 +44,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('utilizador_id')->constrained('users')->restrictOnDelete();
             $table->foreignId('relogio_id')->constrained('relogios')->restrictOnDelete();
+            $table->unsignedInteger('quantidade')->default(1);
             $table->decimal('valor_total', 12, 2);
             $table->enum('estado', ['pendente', 'validada', 'levantada', 'rejeitada', 'cancelada'])
                 ->default('pendente');

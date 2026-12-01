@@ -4,7 +4,6 @@ namespace App\Http\Requests\Autenticacao;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 
 class AtualizarPerfilRequest extends FormRequest
 {
@@ -29,7 +28,7 @@ class AtualizarPerfilRequest extends FormRequest
                 Rule::unique('users', 'email')->ignore($utilizadorId),
             ],
             'telefone' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'password' => ['sometimes', 'nullable', 'string', Password::min(8)->mixedCase()->numbers()->symbols()],
+            'password' => ['sometimes', 'nullable', 'string', 'min:8'],
         ];
     }
 }

@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Autenticacao;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rules\Password;
 
 class RegistarUsuarioRequest extends FormRequest
 {
@@ -16,9 +15,9 @@ class RegistarUsuarioRequest extends FormRequest
     {
         return [
             'nome' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'string', 'email', 'max:150', 'regex:/^[A-Za-z0-9._%+-]+@multitel\.co\.ao$/i', 'unique:users,email'],
+            'email' => ['required', 'string', 'email', 'max:150', 'unique:users,email'],
             'telefone' => ['nullable', 'string', 'max:20'],
-            'password' => ['required', 'string', Password::min(8)->mixedCase()->numbers()->symbols()],
+            'password' => ['required', 'string', 'min:8'],
         ];
     }
 }
