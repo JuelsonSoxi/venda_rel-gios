@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\Categoria;
 use Illuminate\Database\Seeder;
 
-class CategorySeeder extends Seeder
+class CategoriaSeeder extends Seeder
 {
     public function run(): void
     {

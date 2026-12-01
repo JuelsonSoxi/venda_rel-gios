@@ -1,59 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Tempus — API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+API Laravel para gestão de utilizadores, catálogo de relógios, compras e faturas.
 
-## About Laravel
+## Requisitos
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- PHP e Composer compatíveis com Laravel 12
+- MySQL
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Configura o `.env` com a ligação à base de dados. Exemplo para o ambiente local:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+```dotenv
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=relogios
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Learning Laravel
+## Preparar e iniciar
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Na primeira instalação:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+php artisan serve
+```
 
-## Laravel Sponsors
+A API fica disponível em `http://127.0.0.1:8000/api`. A collection Postman está em
+[`postman/Tempus_API.postman_collection.json`](postman/Tempus_API.postman_collection.json).
+Os pedidos estão organizados por pastas dentro da collection.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+As imagens enviadas no campo `imagem` são guardadas em `storage/app/public/relogios`
+com um nome UUID; a base de dados guarda apenas o nome do ficheiro.
 
-### Premium Partners
+## Autenticação e permissões
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+O registo e a entrada estão em `/autenticacao/registar` e `/autenticacao/entrar`.
+As rotas protegidas usam Sanctum e o cabeçalho `Authorization: Bearer <token>`.
+Na resposta, `tipo_token` indica o esquema de autenticação (`Bearer`); `token`
+contém a credencial a enviar nos pedidos seguintes.
 
-## Contributing
+As operações de gestão requerem um utilizador com perfil `administrador`.
+Essa autorização é aplicada pelo middleware `perfil`; os Form Requests validam
+os dados recebidos. As contas de demonstração são criadas apenas nos ambientes
+`local` e `testing`.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Organização
 
-## Code of Conduct
+Os Form Requests estão separados por funcionalidade em
+`app/Http/Requests/Autenticacao`, `Catalogo`, `Compras` e `Utilizadores`.
+Os models e relações da aplicação usam nomes em português; a tabela `users` e a
+coluna `password` mantêm os nomes pedidos.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Comandos úteis
 
-## Security Vulnerabilities
+Executa os comandos a partir desta pasta (`back`):
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Iniciar o servidor de desenvolvimento
+php artisan serve
 
-## License
+# Listar as rotas da API
+php artisan route:list --path=api
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Ver o estado das migrations
+php artisan migrate:status
+
+# Executar migrations pendentes e seeders
+php artisan migrate --seed
+
+# Recriar todas as tabelas e executar os seeders
+php artisan migrate:fresh --seed
+
+# Executar os seeders sem recriar as tabelas
+php artisan db:seed
+
+# Criar o link público para as imagens
+php artisan storage:link
+
+# Executar os testes automatizados
+php artisan test
+
+# Limpar caches de rotas, configuração e aplicação
+php artisan optimize:clear
+```
+
+**Atenção:** `migrate:fresh` apaga todas as tabelas e os dados da base configurada.
+Usa-o apenas quando puderes perder os dados locais. Como as migrations foram alteradas diretamente durante o desenvolvimento, usa
+`php artisan migrate:fresh --seed` para recriar a base com o esquema atual.
+

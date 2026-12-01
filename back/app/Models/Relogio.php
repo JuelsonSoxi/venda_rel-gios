@@ -27,7 +27,7 @@ class Relogio extends Model
         'genero',
         'cor_mostrador',
         'garantia_meses',
-        'stock',
+        'quantidade_stock',
         'imagem',
         'estado',
     ];
@@ -39,21 +39,21 @@ class Relogio extends Model
             'diametro_mm' => 'integer',
             'resistencia_agua_m' => 'integer',
             'garantia_meses' => 'integer',
-            'stock' => 'integer',
+            'quantidade_stock' => 'integer',
         ];
     }
 
-    public function brand(): BelongsTo
+    public function marca(): BelongsTo
     {
         return $this->belongsTo(Marca::class, 'marca_id');
     }
 
-    public function category(): BelongsTo
+    public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class, 'categoria_id');
     }
 
-    public function purchases(): HasMany
+    public function compras(): HasMany
     {
         return $this->hasMany(Compra::class, 'relogio_id');
     }

@@ -13,7 +13,7 @@ class Marca extends Model
 
     protected $fillable = ['nome'];
 
-    public function watches(): HasMany
+    public function relogios(): HasMany
     {
         return $this->hasMany(Relogio::class, 'marca_id');
     }

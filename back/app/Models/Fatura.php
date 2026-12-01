@@ -21,7 +21,7 @@ class Fatura extends Model
         ];
     }
 
-    public function purchase(): BelongsTo
+    public function compra(): BelongsTo
     {
         return $this->belongsTo(Compra::class, 'compra_id');
     }

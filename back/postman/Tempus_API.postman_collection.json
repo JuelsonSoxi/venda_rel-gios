@@ -1,0 +1,1031 @@
+{
+  "info": {
+    "_postman_id": "4c10a197-2720-4bdb-b8c9-3405ff5a9d8b",
+    "name": "Tempus Luanda API",
+    "description": "Autenticação, catálogo, utilizadores, compras e faturas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "endereco_base",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "token_cliente",
+      "value": ""
+    },
+    {
+      "key": "email_administrador",
+      "value": "soxi@multitel.co.ao"
+    },
+    {
+      "key": "email_cliente",
+      "value": "cliente1@multitel.co.ao"
+    },
+    {
+      "key": "senha_demo",
+      "value": "TempusLocal2026!"
+    },
+    {
+      "key": "usuario_id",
+      "value": ""
+    },
+    {
+      "key": "marca_id",
+      "value": ""
+    },
+    {
+      "key": "categoria_id",
+      "value": ""
+    },
+    {
+      "key": "relogio_id",
+      "value": ""
+    },
+    {
+      "key": "compra_id",
+      "value": ""
+    },
+    {
+      "key": "compra_cancelamento_id",
+      "value": ""
+    },
+    {
+      "key": "compra_rejeicao_id",
+      "value": ""
+    },
+    {
+      "key": "fatura_id",
+      "value": ""
+    },
+    {
+      "key": "caminho_imagem",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Registar cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('token_cliente', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Cliente Postman\",\"email\":\"cliente.{{$randomInt}}@multitel.co.ao\",\"telefone\":\"+244 900 000 001\",\"password\":\"Multitel@2026\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/autenticacao/registar"
+            }
+          }
+        },
+        {
+          "name": "Entrar como cliente seed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token_cliente', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{email_cliente}}\",\"password\":\"{{senha_demo}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/autenticacao/entrar"
+            }
+          }
+        },
+        {
+          "name": "Entrar como administrador seed",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"{{email_administrador}}\",\"password\":\"{{senha_demo}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/autenticacao/entrar"
+            }
+          }
+        },
+        {
+          "name": "Ver perfil autenticado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/autenticacao/utilizador"
+            }
+          }
+        },
+        {
+          "name": "Actualizar perfil",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Administrador Tempus\",\"telefone\":\"+244 900 000 010\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/autenticacao/perfil"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Utilizadores (administrador)",
+      "item": [
+        {
+          "name": "Listar utilizadores",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/usuarios?pesquisa=cliente&perfil=cliente&por_pagina=15"
+            }
+          }
+        },
+        {
+          "name": "Criar utilizador",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('usuario_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Novo Cliente\",\"email\":\"novo.cliente.{{$randomInt}}@multitel.co.ao\",\"telefone\":\"+244 900 000 002\",\"password\":\"Multitel@2026\",\"perfil\":\"cliente\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/usuarios"
+            }
+          }
+        },
+        {
+          "name": "Ver utilizador",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/usuarios/{{usuario_id}}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar utilizador",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Cliente Atualizado\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/usuarios/{{usuario_id}}"
+            }
+          }
+        },
+        {
+          "name": "Remover utilizador",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/usuarios/{{usuario_id}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catálogo",
+      "item": [
+        {
+          "name": "Listar marcas",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/marcas"
+            }
+          }
+        },
+        {
+          "name": "Criar marca",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('marca_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Marca Postman {{$randomInt}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/marcas"
+            }
+          }
+        },
+        {
+          "name": "Actualizar marca",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Marca Postman Editada {{$randomInt}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/marcas/{{marca_id}}"
+            }
+          }
+        },
+        {
+          "name": "Listar categorias",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/categorias"
+            }
+          }
+        },
+        {
+          "name": "Criar categoria",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('categoria_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Categoria Postman {{$randomInt}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/categorias"
+            }
+          }
+        },
+        {
+          "name": "Actualizar categoria",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nome\":\"Categoria Postman Editada {{$randomInt}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/categorias/{{categoria_id}}"
+            }
+          }
+        },
+        {
+          "name": "Listar relógios (catálogo público)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/relogios?pesquisa=Poedagar&categoria_id={{categoria_id}}&preco_min=10000&preco_max=25000&por_pagina=15"
+            }
+          }
+        },
+        {
+          "name": "Listar todos os relógios (gestão)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/gestao/relogios"
+            }
+          }
+        },
+        {
+          "name": "Criar relógio com imagem",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('relogio_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "referencia", "value": "POSTMAN-{{$randomInt}}", "type": "text" },
+                { "key": "marca_id", "value": "{{marca_id}}", "type": "text" },
+                { "key": "categoria_id", "value": "{{categoria_id}}", "type": "text" },
+                { "key": "modelo", "value": "Relógio de Teste", "type": "text" },
+                { "key": "descricao", "value": "Registo criado pela collection Postman.", "type": "text" },
+                { "key": "preco", "value": "25000", "type": "text" },
+                { "key": "tipo_movimento", "value": "quartzo", "type": "text" },
+                { "key": "genero", "value": "unissexo", "type": "text" },
+                { "key": "garantia_meses", "value": "12", "type": "text" },
+                { "key": "quantidade_stock", "value": "3", "type": "text" },
+                { "key": "imagem", "type": "file", "src": "{{caminho_imagem}}" }
+              ]
+            },
+            "url": {
+              "raw": "{{endereco_base}}/relogios"
+            }
+          }
+        },
+        {
+          "name": "Ver relógio (gestão)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/gestao/relogios/{{relogio_id}}"
+            }
+          }
+        },
+        {
+          "name": "Actualizar relógio",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "preco", "value": "27000", "type": "text" },
+                { "key": "imagem", "type": "file", "src": "{{caminho_imagem}}" }
+              ]
+            },
+            "url": {
+              "raw": "{{endereco_base}}/relogios/{{relogio_id}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Compras e faturas",
+      "item": [
+        {
+          "name": "Criar compra (cliente)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('compra_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token_cliente}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"relogio_id\":\"{{relogio_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/compras"
+            }
+          }
+        },
+        {
+          "name": "Listar compras do cliente ou todas (administrador)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token_cliente}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/compras?estado=pendente&por_pagina=15"
+            }
+          }
+        },
+        {
+          "name": "Ver compra",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token_cliente}}", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/compras/{{compra_id}}"
+            }
+          }
+        },
+        {
+          "name": "Criar compra para testar cancelamento",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('compra_cancelamento_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token_cliente}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"relogio_id\":\"{{relogio_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/compras"
+            }
+          }
+        },
+        {
+          "name": "Cancelar compra pendente (cliente)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token_cliente}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/compras/{{compra_cancelamento_id}}/cancelar"
+            }
+          }
+        },
+        {
+          "name": "Criar compra para testar rejeição",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('compra_rejeicao_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                { "key": "token", "value": "{{token_cliente}}", "type": "string" }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"relogio_id\":\"{{relogio_id}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/compras"
+            }
+          }
+        },
+        {
+          "name": "Validar compra (administrador)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/compras/{{compra_id}}/validar"
+            }
+          }
+        },
+        {
+          "name": "Rejeitar compra (administrador)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"motivo_rejeicao\":\"Relógio indisponível para entrega.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/compras/{{compra_rejeicao_id}}/rejeitar"
+            }
+          }
+        },
+        {
+          "name": "Registar levantamento (administrador)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"numero_serie\":\"TEMPUS-SERIE-{{$randomInt}}\",\"inicio_garantia\":\"2026-11-25\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{endereco_base}}/compras/{{compra_id}}/levantar"
+            }
+          }
+        },
+        {
+          "name": "Emitir fatura (administrador)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  pm.collectionVariables.set('fatura_id', pm.response.json().data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/compras/{{compra_id}}/fatura"
+            }
+          }
+        },
+        {
+          "name": "Listar faturas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/faturas"
+            }
+          }
+        },
+        {
+          "name": "Ver fatura",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{endereco_base}}/faturas/{{fatura_id}}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Limpeza (executar no fim)",
+      "item": [
+        {
+          "name": "Tentar remover marca usada (esperado 409)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{endereco_base}}/marcas/{{marca_id}}" }
+          }
+        },
+        {
+          "name": "Tentar remover categoria usada (esperado 409)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{endereco_base}}/categorias/{{categoria_id}}" }
+          }
+        },
+        {
+          "name": "Desactivar relógio com compras",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{endereco_base}}/relogios/{{relogio_id}}" }
+          }
+        },
+        {
+          "name": "Sair",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{endereco_base}}/autenticacao/sair" }
+          }
+        }
+      ]
+    }
+  ]
+}

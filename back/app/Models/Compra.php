@@ -32,17 +32,17 @@ class Compra extends Model
         ];
     }
 
-    public function user(): BelongsTo
+    public function utilizador(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'utilizador_id');
+        return $this->belongsTo(Utilizador::class, 'utilizador_id');
     }
 
-    public function watch(): BelongsTo
+    public function relogio(): BelongsTo
     {
         return $this->belongsTo(Relogio::class, 'relogio_id');
     }
 
-    public function invoice(): HasOne
+    public function fatura(): HasOne
     {
         return $this->hasOne(Fatura::class, 'compra_id');
     }

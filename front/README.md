@@ -1,59 +1,55 @@
-# MlhStore
+# Tempus Luanda — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Interface Angular para a API Laravel Tempus: catálogo público, área de cliente e
+painel administrativo.
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+- Node.js e npm
+- API Laravel iniciada em `http://127.0.0.1:8000` (ver `../back/README.md`)
+- Base de dados preparada e seeders executados para ter dados de demonstração
 
-```bash
-ng serve
-```
+## Iniciar
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Executa estes comandos a partir da pasta `front`:
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre `http://localhost:4200`. O endereço da API pode ser alterado em
+`src/app/core/api-config.ts` (`API_URL`) se o backend estiver noutro host ou
+porta.
+
+## Funcionalidades
+
+- Catálogo público com pesquisa, filtros por marca, categoria, movimento e
+  intervalo de preço, paginação e detalhe técnico do relógio.
+- Registo e autenticação por token Bearer. Os novos registos são clientes e
+  aceitam apenas endereços `@multitel.co.ao` e palavras-passe com os requisitos
+  da API.
+- Área do cliente para reservar relógios, acompanhar/cancelar pedidos, consultar
+  faturas e atualizar o perfil.
+- Painel administrativo para gerir relógios, stock, marcas, categorias,
+  utilizadores, validação/rejeição de compras, levantamento e emissão de faturas.
+
+## Organização do código
+
+- `src/app/core/`: modelos, configuração e serviços de API/autenticação, guards e
+  interceptor.
+- `src/app/features/`: páginas autónomas do catálogo, autenticação, cliente e
+  administração.
+- `src/app/layout/`: estrutura comum da aplicação, navegação e rodapé.
+- `src/app/app.routes.ts`: rotas e proteção das áreas por perfil.
+
+O acesso administrativo é atribuído pelo backend; o frontend não permite que o
+cliente se promova a administrador. As rotas administrativas e de cliente têm
+guards e os pedidos protegidos enviam o token Sanctum automaticamente.
+
+## Verificação
 
 ```bash
-ng generate --help
+npm run build
+npm test
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

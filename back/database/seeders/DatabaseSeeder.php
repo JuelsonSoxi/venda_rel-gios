@@ -15,13 +15,13 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            BrandSeeder::class,
-            CategorySeeder::class,
-            WatchSeeder::class,
+            MarcaSeeder::class,
+            CategoriaSeeder::class,
+            RelogioSeeder::class,
         ]);
 
         if (app()->environment(['local', 'testing'])) {
-            $this->call(UserSeeder::class);
+            $this->call(UsuarioSeeder::class);
         }
     }
 }
